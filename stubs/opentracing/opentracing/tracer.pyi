@@ -30,8 +30,8 @@ class Tracer:
         start_time: FloatInt | None = None,
         ignore_active_span: bool = False,
     ) -> Span: ...
-    def inject(self, span_context: SpanContext, format: str, carrier: dict[Any, Any]) -> None: ...
-    def extract(self, format: str, carrier: dict[Any, Any]) -> SpanContext: ...
+    def inject(self, span_context: SpanContext, format: str, carrier: Any) -> None: ...  # carrier type depends on format
+    def extract(self, format: str, carrier: Any) -> SpanContext: ...  # carrier type depends on format
 
 class ReferenceType:
     CHILD_OF: str
